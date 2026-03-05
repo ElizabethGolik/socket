@@ -1,0 +1,31 @@
+=== PICKLE (TCP port 9090) ===
+
+=== терминал сервера ===
+$ python3 server.py
+Server listening on port 9090
+Connected by ('127.0.0.1', 54321)
+Received pickled data: b'\x80\x04\x95\x1e\x00\x00\x00...'
+Unpickled: {'name': 'alice', 'n': 42}
+Echoing back
+
+=== терминал клиента ===
+$ python3 client.py
+Original data: {'name': 'alice', 'n': 42}
+Pickled data: b'\x80\x04\x95\x1e\x00\x00\x00...'
+Sending to server...
+Received back: {'name': 'alice', 'n': 42}
+Data matches!
+
+=== UDP (port 9091) ===
+
+=== терминал сервера ===
+$ python3 server.py
+UDP server listening on port 9091
+Received 'hello udp' from ('127.0.0.1', 54322)
+Echoing back to client
+
+=== терминал клиента ===
+$ python3 client.py
+Sending: 'hello udp'
+Waiting for response...
+Received: 'echo hello udp'

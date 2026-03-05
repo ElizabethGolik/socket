@@ -1,0 +1,31 @@
+=== BANK JSON (port 9092) ===
+
+=== терминал сервера ===
+Bank server listening on port 9092
+New client: ('127.0.0.1', 54321)
+New client: ('127.0.0.1', 54322)
+...
+
+=== терминал клиента (последовательные запуски) ===
+$ python3 client.py
+Action: balance
+Balance: 0
+
+$ python3 client.py
+Action: deposit
+Amount: 100
+Balance: 100
+
+$ python3 client.py
+Action: balance
+Balance: 100
+
+$ python3 client.py
+Action: withdraw
+Amount: 30
+Balance: 70
+
+$ python3 client.py
+Action: withdraw
+Amount: 100
+Error: Insufficient funds

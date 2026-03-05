@@ -1,0 +1,46 @@
+ЛАБОРАТОРНАЯ РАБОТА 3: SO_REUSEADDR и таймауты
+================================================
+
+ТЕСТ 1: Проверка SO_REUSEADDR
+-----------------------------
+Терминал 1 (первый запуск сервера):
+$ python3 server.py
+server is listening on 9090
+^C
+server stopped
+
+Терминал 1 (сразу повторный запуск):
+$ python3 server.py
+server is listening on 9090
+(запустился без ошибки Address already in use)
+
+ТЕСТ 2: Таймаут accept (30 секунд)
+----------------------------------
+Терминал 1 (сервер):
+$ python3 server.py
+server is listening on 9090
+no client, listening again
+no client, listening again
+no client, listening again
+
+(клиент не запускался 90 секунд, сервер продолжал ждать)
+
+ТЕСТ 3: Таймаут recv (60 секунд) и нормальная работа
+---------------------------------------------------
+Терминал 1 (сервер):
+server is listening on 9090
+new client ('127.0.0.1', 54321)
+received: hello
+received: how are you?
+client left
+
+Терминал 2 (клиент):
+$ python3 client.py
+Connecting to server...
+Connected!
+Enter message: hello
+Server echo: hello
+Enter message: how are you?
+Server echo: how are you?
+Enter message: exit
+Client closed

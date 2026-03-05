@@ -1,0 +1,7 @@
+=== терминал сервера ===
+server is listening
+new client accepted ('127.0.0.1', 54321)
+received data hello
+
+=== терминал клиента ===
+echo hello
